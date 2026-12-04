@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sound player · Year 10 Data representation</title>
+<style>
+  html, body { margin: 0; height: 100%; background: transparent; font-family: Montserrat, "Open Sans", Arial, sans-serif; }
+  button {
+    width: 100%; height: 100%; box-sizing: border-box; border: 2px solid #C89B3C; border-radius: 14px;
+    background: #0A1B2E; color: #fff; cursor: pointer; display: flex; align-items: center; gap: 12px;
+    padding: 0 16px; font: 700 19px/1.2 inherit; text-align: left; position: relative; overflow: hidden;
+  }
+  button:hover { background: #13283F; }
+  .icon { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; background: #C89B3C; color: #0A1B2E;
+          display: grid; place-items: center; font-size: 16px; }
+  .text { display: flex; flex-direction: column; min-width: 0; }
+  .sub { font-weight: 600; font-size: 18px; color: #B8C6D6; }
+  .bar { position: absolute; left: 0; bottom: 0; height: 5px; width: 0; background: #C89B3C; }
+  .missing { color: #F2B8B5; }
+</style>
+</head>
+<body>
+<button id="b" type="button" aria-label="Play">
+  <span class="icon" id="i">▶</span>
+  <span class="text"><span id="l">Play</span><span class="sub" id="s"></span></span>
+  <span class="bar" id="bar"></span>
+</button>
+<audio id="a" preload="auto"></audio>
+<script>
+  // Usage: ?clip=SampleHigh&label=High%20quality&sub=44.1%20kHz
+  // Clips live in ./audio/. A clip name without an extension gets .mp3.
+  var p = new URLSearchParams(location.search);
+  var clip = p.get('clip') || '';
+  if (!/^[A-Za-z0-9_-]+(\.(mp3|wav))?$/.test(clip)) clip = '';
+  var a = document.getElementById('a'), b = document.getElementById('b'),
+      i = document.getElementById('i'), bar = document.getElementById('bar');
+  document.getElementById('l').textContent = p.get('label') || clip || 'No clip';
+  document.getElementById('s').textContent = p.get('sub') || '';
+  if (clip) a.src = 'audio/' + (clip.indexOf('.') < 0 ? clip + '.mp3' : clip);
+  function stop() { a.pause(); a.currentTime = 0; i.textContent = '▶'; bar.style.width = '0'; }
+  b.addEventListener('click', function () {
+    if (!clip) return;
+    if (a.paused) { a.play().then(function () { i.textContent = '■'; }).catch(function () {
+      document.getElementById('s').textContent = 'Could not play'; document.getElementById('s').className = 'sub missing'; });
+    } else stop();
+  });
+  a.addEventListener('timeupdate', function () { if (a.duration) bar.style.width = (100 * a.currentTime / a.duration) + '%'; });
+  a.addEventListener('ended', stop);
+  a.addEventListener('error', function () { document.getElementById('s').textContent = 'Clip not found'; document.getElementById('s').className = 'sub missing'; });
+</script>
+</body>
+</html>
