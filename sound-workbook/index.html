@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sound workbook · Year 10 Data representation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#0A1B2E; --gold:#C89B3C; --cream:#FFF4DC; --grey:#54657A; --line:#C3CDD8; --bg:#F7F8FA;
+          --green:#2E8B57; --green-bg:#E3F2E9; --red:#B3261E; --red-bg:#FDECEA; --blue:#2F6FD6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--navy); font: 400 19px/1.5 "Open Sans", Arial, sans-serif; }
+  h1, h2, h3, .btn, .tag { font-family: Montserrat, Arial, sans-serif; }
+  header { background: var(--navy); color: #fff; padding: 28px 24px 24px; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+  header .kicker { color: var(--gold); font-weight: 700; letter-spacing: 2px; font-size: 18px; font-family: Montserrat, Arial, sans-serif; }
+  header h1 { margin: 6px 0 4px; font-size: 38px; }
+  header p { margin: 0; color: #B8C6D6; font-size: 19px; }
+  .who { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+  .who label { color: #B8C6D6; font-size: 18px; font-weight: 600; }
+  .who input { font: inherit; font-size: 18px; padding: 6px 10px; border-radius: 8px; border: 2px solid #33475E; background: #13283F; color: #fff; width: 230px; }
+  .toolbar { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid var(--line); padding: 10px 0; }
+  .toolbar .wrap { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .btn { font-size: 18px; font-weight: 700; border: 0; border-radius: 10px; padding: 10px 16px; cursor: pointer; background: var(--navy); color: #fff; }
+  .btn.gold { background: var(--gold); color: var(--navy); }
+  .btn.ghost { background: #E9ECF1; color: var(--navy); }
+  .btn.small { font-size: 18px; padding: 6px 12px; }
+  .status { font-size: 18px; color: var(--green); font-weight: 700; min-height: 1em; }
+  section.part { background: #fff; border: 1px solid var(--line); border-radius: 14px; margin: 24px 0; overflow: hidden; }
+  section.part > h2 { margin: 0; padding: 14px 20px; font-size: 24px; color: #fff; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  #partA > h2 { background: var(--green); } #partB > h2 { background: var(--gold); color: var(--navy); } #partC > h2 { background: var(--red); }
+  .part-body { padding: 8px 20px 20px; }
+  .q { border-top: 1px solid #E9ECF1; padding: 18px 0 6px; }
+  .q:first-child { border-top: 0; }
+  .q h3 { margin: 0 0 6px; font-size: 20px; }
+  .q h3 .num { color: var(--gold); margin-right: 6px; }
+  .prompt { margin: 0 0 12px; }
+  .keybox { background: var(--cream); border: 2px solid var(--gold); border-radius: 12px; padding: 14px 18px; margin: 24px 0 0; }
+  .keybox h2 { margin: 0 0 6px; font-size: 22px; }
+  .keybox ul { margin: 6px 0 0; padding-left: 22px; }
+  table.grid { border-collapse: collapse; margin: 6px 0 10px; }
+  table.grid th, table.grid td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: middle; }
+  table.grid th { background: var(--navy); color: #fff; font-family: Montserrat, Arial, sans-serif; font-size: 18px; }
+  input.ans, select.ans, textarea.ans { font: inherit; font-size: 19px; padding: 6px 10px; border: 2px solid var(--line); border-radius: 8px; background: #fff; color: var(--navy); }
+  input.ans { width: 150px; }
+  input.ans.wide { width: 260px; }
+  input.ans.mono { font-family: Consolas, "Courier New", monospace; letter-spacing: 2px; }
+  textarea.ans { width: 100%; min-height: 96px; resize: vertical; }
+  .ans.right { border-color: var(--green); background: var(--green-bg); }
+  .ans.wrong { border-color: var(--red); background: var(--red-bg); }
+  .row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin: 6px 0; }
+  .row > label { min-width: 0; font-weight: 600; }
+  .feedback { font-weight: 700; font-size: 18px; margin: 6px 0 0; }
+  .feedback.good { color: var(--green); } .feedback.bad { color: var(--red); }
+  .markpoints { display: none; background: var(--green-bg); border-left: 5px solid var(--green); padding: 10px 14px; border-radius: 8px; margin-top: 10px; }
+  .markpoints.show { display: block; }
+  .markpoints ul { margin: 4px 0 0; padding-left: 22px; }
+  .bank { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 12px; }
+  .bank span { background: #E9ECF1; border-radius: 999px; padding: 4px 12px; font-weight: 700; font-size: 18px; }
+  .graphs { display: flex; gap: 18px; flex-wrap: wrap; }
+  .graphs figure { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px; }
+  .graphs figcaption { font-weight: 700; text-align: center; font-family: Montserrat, Arial, sans-serif; }
+  svg text { font-family: "Open Sans", Arial, sans-serif; }
+  .teacher { display: none; color: #7A4A00; background: #FFF4DC; border: 1px dashed var(--gold); border-radius: 8px; padding: 6px 10px; margin-top: 8px; font-size: 18px; }
+  body.teacher-mode .teacher { display: block; }
+  .ext { background: var(--navy); color: #fff; border-radius: 14px; padding: 18px 20px; margin: 24px 0 40px; }
+  .ext h2 { margin: 0 0 6px; color: var(--gold); font-size: 22px; }
+  .ext a { color: #fff; }
+  .hint { color: var(--grey); font-size: 18px; }
+  #copyBuffer { position: fixed; left: -10000px; top: 0; }
+  @media print { .toolbar, .btn { display: none; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="kicker">YEAR 10 · OCR J277 1.2.4–1.2.5 · LESSON 3</div>
+    <h1>Sound workbook</h1>
+    <p>Work through A, then B, then C. Check your answers as you go. When you finish, press <strong>Copy to OneNote</strong> and paste into your Sound page.</p>
+    <div class="who">
+      <label>Name <input id="studentName" data-save="name" autocomplete="off"></label>
+      <label>Class <input id="studentClass" data-save="class" value="10B CO" autocomplete="off"></label>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap">
+    <button class="btn gold" type="button" data-copy="all">📋 Copy to OneNote</button>
+    <button class="btn ghost small" type="button" data-copy="partA">Copy A</button>
+    <button class="btn ghost small" type="button" data-copy="partB">Copy B</button>
+    <button class="btn ghost small" type="button" data-copy="partC">Copy C</button>
+    <span class="status" id="status" role="status" aria-live="polite"></span>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <div class="keybox">
+    <h2>Key ideas</h2>
+    <ul>
+      <li>Sound is <strong>analogue</strong>: a smooth wave. To store it, the computer <strong>samples</strong> it: it measures the height of the wave at regular intervals and stores each measurement in binary.</li>
+      <li><strong>Sample rate</strong>: the number of samples taken each second, measured in hertz (Hz). CD audio: 44,100 Hz.</li>
+      <li><strong>Bit depth</strong>: the number of bits used to store each sample. n bits gives 2ⁿ levels. CD audio: 16-bit.</li>
+      <li><strong>Duration</strong>: how many seconds of sound the file holds.</li>
+      <li>↑ sample rate or ↑ bit depth → closer to the original → better quality, <strong>but</strong> a bigger file.</li>
+      <li><strong>File size (bits) = sample rate × bit depth × duration</strong>. Then ÷ 8 for bytes, ÷ 1,000 for KB, ÷ 1,000,000 for MB.</li>
+      <li><strong>Lossy</strong> compression permanently removes data people are unlikely to notice: much smaller, some quality lost. <strong>Lossless</strong> removes nothing and stores the data more efficiently: smaller, and the original can be rebuilt exactly.</li>
+    </ul>
+  </div>
+
+  <!-- ================= A ================= -->
+  <section class="part" id="partA" data-title="A · Must">
+    <h2>A · Must</h2>
+    <div class="part-body">
+
+      <div class="q" data-qid="A1">
+        <h3><span class="num">A1</span>From wave to binary</h3>
+        <p class="prompt">The graph shows 8 samples of a sound wave, using a bit depth of 5 bits (values 0 to 31). Read the value of each sample, then write it as 5-bit binary. The first one is done for you.</p>
+        <div id="graphA1"></div>
+        <table class="grid" id="tableA1">
+          <thead><tr><th>Sample</th><th>Value (denary)</th><th>5-bit binary</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <button class="btn small" type="button" data-check="A1">Check A1</button>
+        <p class="feedback" data-fb="A1"></p>
+      </div>
+
+      <div class="q" data-qid="A2">
+        <h3><span class="num">A2</span>Key words</h3>
+        <p class="prompt">Fill each gap with a word from the bank.</p>
+        <div class="bank"><span>sample</span><span>sample rate</span><span>bit depth</span><span>duration</span><span>ADC</span><span>hertz</span></div>
+        <div class="row"><label>1. One measurement of the height of a sound wave is called a</label> <input class="ans" data-field="A2a" data-label="1" data-answer="sample"></div>
+        <div class="row"><label>2. The number of samples taken each second is the</label> <input class="ans wide" data-field="A2b" data-label="2" data-answer="sample rate"></div>
+        <div class="row"><label>3. Sample rate is measured in</label> <input class="ans" data-field="A2c" data-label="3" data-answer="hertz|hz"></div>
+        <div class="row"><label>4. The number of bits used to store each sample is the</label> <input class="ans" data-field="A2d" data-label="4" data-answer="bit depth"></div>
+        <div class="row"><label>5. How many seconds of sound a file contains is its</label> <input class="ans" data-field="A2e" data-label="5" data-answer="duration"></div>
+        <div class="row"><label>6. The part that turns the analogue signal into binary is the</label> <input class="ans" data-field="A2f" data-label="6" data-answer="adc|analogue to digital converter|analogue-to-digital converter"></div>
+        <button class="btn small" type="button" data-check="A2">Check A2</button>
+        <p class="feedback" data-fb="A2"></p>
+      </div>
+
+      <div class="q" data-qid="A3">
+        <h3><span class="num">A3</span>Compare two recordings</h3>
+        <p class="prompt">Both graphs show the same 1-second sound, recorded two different ways. The dots are the samples.</p>
+        <div class="graphs"><figure><div id="graphX"></div><figcaption>Recording X</figcaption></figure><figure><div id="graphY"></div><figcaption>Recording Y</figcaption></figure></div>
+        <div class="row"><label>a) Which recording has the higher sample rate?</label>
+          <select class="ans" data-field="A3a" data-label="a) Higher sample rate" data-answer="X"><option value="">choose…</option><option>X</option><option>Y</option></select></div>
+        <div class="row"><label>b) Which recording has the higher bit depth?</label>
+          <select class="ans" data-field="A3b" data-label="b) Higher bit depth" data-answer="Y"><option value="">choose…</option><option>X</option><option>Y</option></select></div>
+        <div class="row"><label>c) How did you decide? (one sentence)</label></div>
+        <textarea class="ans" data-field="A3c" data-label="c) How I decided" data-free="1"></textarea>
+        <button class="btn small" type="button" data-check="A3">Check A3</button>
+        <p class="feedback" data-fb="A3"></p>
+        <div class="markpoints" data-mp="A3"><strong>Mark points for c)</strong><ul><li>Sample rate: count the dots: X has more samples in the same second.</li><li>Bit depth: count the levels on the y-axis: Y has more levels it can choose from.</li></ul></div>
+      </div>
+
+      <div class="q" data-qid="A4">
+        <h3><span class="num">A4</span>Bits → levels</h3>
+        <p class="prompt">How many different levels can each bit depth store? (n bits → 2ⁿ)</p>
+        <table class="grid"><thead><tr><th>Bit depth</th><th>Number of levels</th></tr></thead><tbody>
+          <tr><td>2 bits</td><td><input class="ans" data-field="A4a" data-label="2 bits" data-num="4"></td></tr>
+          <tr><td>3 bits</td><td><input class="ans" data-field="A4b" data-label="3 bits" data-num="8"></td></tr>
+          <tr><td>8 bits</td><td><input class="ans" data-field="A4c" data-label="8 bits" data-num="256"></td></tr>
+          <tr><td>16 bits</td><td><input class="ans" data-field="A4d" data-label="16 bits" data-num="65536"></td></tr>
+        </tbody></table>
+        <button class="btn small" type="button" data-check="A4">Check A4</button>
+        <p class="feedback" data-fb="A4"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= B ================= -->
+  <section class="part" id="partB" data-title="B · Should">
+    <h2>B · Should</h2>
+    <div class="part-body">
+
+      <div class="q" data-qid="B1">
+        <h3><span class="num">B1</span>File size calculations</h3>
+        <p class="prompt">Use <strong>sample rate × bit depth × duration = bits</strong>, then ÷ 8 for bytes. Numbers only (commas are fine).</p>
+        <table class="grid"><thead><tr><th>Sound</th><th>Bits</th><th>Bytes</th><th>Bigger unit</th></tr></thead><tbody>
+          <tr><td>a) 4 Hz, 2-bit, 1 s</td><td><input class="ans" data-field="B1a1" data-label="a) bits" data-num="8"></td><td><input class="ans" data-field="B1a2" data-label="a) bytes" data-num="1"></td><td class="hint">—</td></tr>
+          <tr><td>b) 8,000 Hz, 8-bit, 10 s</td><td><input class="ans" data-field="B1b1" data-label="b) bits" data-num="640000"></td><td><input class="ans" data-field="B1b2" data-label="b) bytes" data-num="80000"></td><td><input class="ans" data-field="B1b3" data-label="b) KB" data-num="80" data-tol="0.05"> KB</td></tr>
+          <tr><td>c) 44,100 Hz, 16-bit, 60 s</td><td><input class="ans" data-field="B1c1" data-label="c) bits" data-num="42336000"></td><td><input class="ans" data-field="B1c2" data-label="c) bytes" data-num="5292000"></td><td><input class="ans" data-field="B1c3" data-label="c) MB" data-num="5.292" data-tol="0.01"> MB</td></tr>
+        </tbody></table>
+        <button class="btn small" type="button" data-check="B1">Check B1</button>
+        <p class="feedback" data-fb="B1"></p>
+      </div>
+
+      <div class="q" data-qid="B2">
+        <h3><span class="num">B2</span>Halve the sample rate <span class="hint">(2 marks)</span></h3>
+        <p class="prompt">A recording's sample rate is halved. Describe the effect on the <strong>playback quality</strong> AND on the <strong>file size</strong>.</p>
+        <textarea class="ans" data-field="B2" data-label="Answer" data-free="1"></textarea>
+        <button class="btn small" type="button" data-check="B2">Show mark points</button>
+        <p class="feedback" data-fb="B2"></p>
+        <div class="markpoints" data-mp="B2"><strong>Mark points</strong><ul><li>Quality goes down: fewer samples each second, so the playback is less like the original sound. (1)</li><li>File size halves: half as many samples to store. (1)</li><li>✗ No mark for "the sound is lower pitched": sample rate is not pitch.</li></ul></div>
+      </div>
+
+      <div class="q" data-qid="B3">
+        <h3><span class="num">B3</span>Which file is bigger?</h3>
+        <p class="prompt">Two 30-second clips of the same song. Clip P: 44,100 Hz, 16-bit. Clip Q: 22,050 Hz, 8-bit.</p>
+        <div class="row"><label>a) Which clip is bigger?</label>
+          <select class="ans" data-field="B3a" data-label="a) Bigger clip" data-answer="P"><option value="">choose…</option><option>P</option><option>Q</option></select></div>
+        <div class="row"><label>b) How many times bigger?</label> <input class="ans" data-field="B3b" data-label="b) Times bigger" data-num="4"></div>
+        <div class="row"><label>c) Why?</label></div>
+        <textarea class="ans" data-field="B3c" data-label="c) Why" data-free="1"></textarea>
+        <button class="btn small" type="button" data-check="B3">Check B3</button>
+        <p class="feedback" data-fb="B3"></p>
+        <div class="markpoints" data-mp="B3"><strong>Mark points for c)</strong><ul><li>P has twice the sample rate (× 2) AND twice the bit depth (× 2), so 2 × 2 = 4 times as many bits.</li></ul></div>
+      </div>
+
+      <div class="q" data-qid="B4">
+        <h3><span class="num">B4</span>Double the duration</h3>
+        <p class="prompt">A 3-minute song is 3.5 MB. A 6-minute song is recorded with the same sample rate and bit depth. How big is it?</p>
+        <div class="row"><input class="ans" data-field="B4" data-label="Size" data-num="7" data-tol="0.01"> MB</div>
+        <button class="btn small" type="button" data-check="B4">Check B4</button>
+        <p class="feedback" data-fb="B4"></p>
+      </div>
+
+      <div class="q" data-qid="B5">
+        <h3><span class="num">B5</span>Lossy or lossless? Why?</h3>
+        <p class="prompt">Choose the type of compression for each file, then give a reason.</p>
+        <table class="grid" style="width:100%"><thead><tr><th>File</th><th>Type</th><th>Reason</th></tr></thead><tbody>
+          <tr><td>🎵 A song on a streaming app</td><td><select class="ans" data-field="B5a" data-label="Song on a streaming app" data-answer="Lossy"><option value="">choose…</option><option>Lossy</option><option>Lossless</option></select></td><td><input class="ans" style="width:100%" data-field="B5ar" data-label="Reason" data-free="1"></td></tr>
+          <tr><td>📊 A spreadsheet of exam marks</td><td><select class="ans" data-field="B5b" data-label="Spreadsheet of exam marks" data-answer="Lossless"><option value="">choose…</option><option>Lossy</option><option>Lossless</option></select></td><td><input class="ans" style="width:100%" data-field="B5br" data-label="Reason" data-free="1"></td></tr>
+          <tr><td>💾 An app you download</td><td><select class="ans" data-field="B5c" data-label="App download" data-answer="Lossless"><option value="">choose…</option><option>Lossy</option><option>Lossless</option></select></td><td><input class="ans" style="width:100%" data-field="B5cr" data-label="Reason" data-free="1"></td></tr>
+          <tr><td>🎥 A live video call</td><td><select class="ans" data-field="B5d" data-label="Live video call" data-answer="Lossy"><option value="">choose…</option><option>Lossy</option><option>Lossless</option></select></td><td><input class="ans" style="width:100%" data-field="B5dr" data-label="Reason" data-free="1"></td></tr>
+          <tr><td>🩻 A hospital scan</td><td><select class="ans" data-field="B5e" data-label="Hospital scan" data-answer="Lossless"><option value="">choose…</option><option>Lossy</option><option>Lossless</option></select></td><td><input class="ans" style="width:100%" data-field="B5er" data-label="Reason" data-free="1"></td></tr>
+        </tbody></table>
+        <button class="btn small" type="button" data-check="B5">Check B5</button>
+        <p class="feedback" data-fb="B5"></p>
+        <div class="markpoints" data-mp="B5"><strong>Good reasons</strong><ul><li>Lossy when small and fast matters more than perfect quality, and people won't notice the loss (music, photos, video, calls).</li><li>Lossless when every bit matters and the original must come back exactly (text, numbers, programs, medical images).</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= C ================= -->
+  <section class="part" id="partC" data-title="C · Could">
+    <h2>C · Could</h2>
+    <div class="part-body">
+
+      <div class="q" data-qid="C1">
+        <h3><span class="num">C1</span>Advantages and disadvantages</h3>
+        <p class="prompt">Complete the table for each type of compression.</p>
+        <table class="grid" style="width:100%"><thead><tr><th></th><th>Advantage</th><th>Disadvantage</th></tr></thead><tbody>
+          <tr><td><strong>Lossy</strong></td><td><textarea class="ans" data-field="C1a" data-label="Lossy: advantage" data-free="1"></textarea></td><td><textarea class="ans" data-field="C1b" data-label="Lossy: disadvantage" data-free="1"></textarea></td></tr>
+          <tr><td><strong>Lossless</strong></td><td><textarea class="ans" data-field="C1c" data-label="Lossless: advantage" data-free="1"></textarea></td><td><textarea class="ans" data-field="C1d" data-label="Lossless: disadvantage" data-free="1"></textarea></td></tr>
+        </tbody></table>
+        <button class="btn small" type="button" data-check="C1">Show mark points</button>
+        <p class="feedback" data-fb="C1"></p>
+        <div class="markpoints" data-mp="C1"><strong>Mark points</strong><ul><li>Lossy advantage: much smaller file, so less storage and faster to send or stream.</li><li>Lossy disadvantage: quality is lost and the original can never be got back.</li><li>Lossless advantage: no data or quality lost; the original is rebuilt exactly.</li><li>Lossless disadvantage: the file is still quite large (much smaller reduction than lossy).</li></ul></div>
+      </div>
+
+      <div class="q" data-qid="C2">
+        <h3><span class="num">C2</span>Exam question <span class="hint">(4 marks)</span></h3>
+        <p class="prompt">A band records an album. The files will be kept as the band's master copy AND sold for streaming. Discuss whether the files should use lossy or lossless compression.</p>
+        <textarea class="ans" data-field="C2" data-label="Answer" data-free="1" style="min-height:160px"></textarea>
+        <button class="btn small" type="button" data-check="C2">Show mark points</button>
+        <p class="feedback" data-fb="C2"></p>
+        <div class="markpoints" data-mp="C2"><strong>Mark points (1 each, max 4)</strong><ul><li>Lossless for the master copy: no data lost, so the original recording is kept exactly.</li><li>…so it can be edited or re-released later at full quality.</li><li>Lossy for streaming: much smaller files, faster to stream, less data used.</li><li>Listeners are unlikely to notice the small loss in quality.</li><li>A judgement linked to the situation, e.g. "use both: lossless to keep, lossy to stream".</li></ul></div>
+      </div>
+
+      <div class="q" data-qid="C3">
+        <h3><span class="num">C3</span>The missing mosquito tone</h3>
+        <p class="prompt">A sound file recorded at 44,100 Hz played nothing when it was meant to hold a 22,400 Hz tone. Why can't a 44.1 kHz file hold a 22.4 kHz tone? <span class="hint">Hint: to capture a wave you need at least two samples in every cycle.</span></p>
+        <textarea class="ans" data-field="C3" data-label="Answer" data-free="1"></textarea>
+        <button class="btn small" type="button" data-check="C3">Show mark points</button>
+        <p class="feedback" data-fb="C3"></p>
+        <div class="markpoints" data-mp="C3"><strong>Mark points</strong><ul><li>A sample rate can only store sounds up to half its value: 44,100 ÷ 2 = 22,050 Hz.</li><li>22,400 Hz is higher than 22,050 Hz, so there are fewer than two samples per wave and the tone can't be stored.</li><li>A higher sample rate (e.g. 48,000 Hz) would be needed.</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ext">
+    <h2>Finished C? Extension</h2>
+    <p>CodeBash → Year 10 Programming → Data Storage. Start at Must 1.</p>
+    <p>Then press <strong>Copy to OneNote</strong> at the top and paste into your Sound page (Ctrl+V).</p>
+  </div>
+</main>
+
+<div id="copyBuffer" contenteditable="true" aria-hidden="true"></div>
+
+<script>
+(function () {
+  'use strict';
+  var STORE = 'y10-sound-workbook-v1';
+  var teacher = /(^|[?#&])teacher\b/.test(location.search + location.hash);
+  if (teacher) document.body.classList.add('teacher-mode');
+
+  /* ---------- data ---------- */
+  var A1 = [19, 26, 30, 24, 13, 5, 8, 16];
+
+  /* ---------- graphs ---------- */
+  function svg(w, h, inner) {
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" style="max-width:100%;height:auto">' + inner + '</svg>';
+  }
+  function graphA1() {
+    var W = 640, H = 420, x0 = 60, x1 = 610, y0 = 380, y1 = 30, s = '';
+    var yv = function (v) { return y0 - v * (y0 - y1) / 31; };
+    for (var v = 0; v <= 31; v++) {
+      var major = v % 4 === 0 || v === 31;
+      s += '<line x1="' + x0 + '" x2="' + x1 + '" y1="' + yv(v) + '" y2="' + yv(v) + '" stroke="' + (major ? '#C3CDD8' : '#EDF0F4') + '" stroke-width="' + (major ? 1.5 : 1) + '"/>';
+      if (major) s += '<text x="' + (x0 - 10) + '" y="' + (yv(v) + 6) + '" text-anchor="end" font-size="18" fill="#54657A">' + v + '</text>';
+    }
+    var step = (x1 - x0) / 9, pts = [];
+    var path = 'M' + x0 + ' ' + yv(16);
+    A1.forEach(function (v, i) { pts.push([x0 + step * (i + 1), yv(v)]); });
+    // smooth wave through the samples
+    var all = [[x0, yv(16)]].concat(pts).concat([[x1, yv(22)]]);
+    for (var i = 0; i < all.length - 1; i++) {
+      var p0 = all[Math.max(i - 1, 0)], p1 = all[i], p2 = all[i + 1], p3 = all[Math.min(i + 2, all.length - 1)];
+      var c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6], c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+      path += ' C' + c1.join(' ') + ' ' + c2.join(' ') + ' ' + p2.join(' ');
+    }
+    s += '<path d="' + path + '" fill="none" stroke="#0A1B2E" stroke-width="3" opacity=".45"/>';
+    pts.forEach(function (p, i) {
+      s += '<line x1="' + p[0] + '" x2="' + p[0] + '" y1="' + y0 + '" y2="' + p[1] + '" stroke="#C89B3C" stroke-width="2" stroke-dasharray="5 4"/>';
+      s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="7" fill="#B3261E"/>';
+      s += '<text x="' + p[0] + '" y="' + (y0 + 26) + '" text-anchor="middle" font-size="18" font-weight="700" fill="#0A1B2E">' + (i + 1) + '</text>';
+    });
+    s += '<line x1="' + x0 + '" x2="' + x1 + '" y1="' + y0 + '" y2="' + y0 + '" stroke="#54657A" stroke-width="2"/>';
+    s += '<line x1="' + x0 + '" x2="' + x0 + '" y1="' + y0 + '" y2="' + y1 + '" stroke="#54657A" stroke-width="2"/>';
+    s += '<text x="' + x1 + '" y="' + (y0 + 26) + '" text-anchor="end" font-size="18" fill="#54657A">sample →</text>';
+    return svg(W, H, s);
+  }
+  function stepGraph(samples, levels) {
+    var W = 420, H = 280, x0 = 30, x1 = 400, y0 = 250, y1 = 20, s = '';
+    var f = function (t) { return 0.5 + 0.3 * Math.sin(2 * Math.PI * 2 * t) + 0.15 * Math.sin(2 * Math.PI * 5 * t + 1); };
+    var X = function (t) { return x0 + t * (x1 - x0); }, Y = function (v) { return y0 - v * (y0 - y1); };
+    for (var l = 0; l < levels; l++) { var yy = Y(l / (levels - 1)); s += '<line x1="' + x0 + '" x2="' + x1 + '" y1="' + yy + '" y2="' + yy + '" stroke="#E2C88A" stroke-width="1"/>'; }
+    var d = '';
+    for (var k = 0; k <= 100; k++) { d += (k ? ' L' : 'M') + X(k / 100).toFixed(1) + ' ' + Y(f(k / 100)).toFixed(1); }
+    s += '<path d="' + d + '" fill="none" stroke="#0A1B2E" stroke-width="2.5" opacity=".4"/>';
+    var st = '';
+    for (var i = 0; i < samples; i++) {
+      var t = i / samples, q = Math.round(f(t) * (levels - 1)) / (levels - 1);
+      st += (i ? ' V' + Y(q).toFixed(1) : 'M' + X(0) + ' ' + Y(q).toFixed(1)) + ' H' + X((i + 1) / samples).toFixed(1);
+      s += '<circle cx="' + X(t).toFixed(1) + '" cy="' + Y(q).toFixed(1) + '" r="5" fill="#B3261E"/>';
+    }
+    s = s.replace('<circle', '<path d="' + st + '" fill="none" stroke="#B3261E" stroke-width="3"/><circle');
+    s += '<line x1="' + x0 + '" x2="' + x1 + '" y1="' + y0 + '" y2="' + y0 + '" stroke="#54657A" stroke-width="2"/><line x1="' + x0 + '" x2="' + x0 + '" y1="' + y0 + '" y2="' + y1 + '" stroke="#54657A" stroke-width="2"/>';
+    s += '<text x="' + x1 + '" y="' + (y0 + 22) + '" text-anchor="end" font-size="18" fill="#54657A">time →</text>';
+    return svg(W, H + 10, s);
+  }
+  document.getElementById('graphA1').innerHTML = graphA1();
+  document.getElementById('graphX').innerHTML = stepGraph(24, 4);
+  document.getElementById('graphY').innerHTML = stepGraph(8, 16);
+
+  /* ---------- A1 table ---------- */
+  var tb = document.querySelector('#tableA1 tbody');
+  A1.forEach(function (v, i) {
+    var n = i + 1, bin = v.toString(2).padStart(5, '0');
+    var tr = document.createElement('tr');
+    if (i === 0) {
+      tr.innerHTML = '<td>' + n + '</td><td>' + v + '</td><td style="font-family:Consolas,monospace;letter-spacing:2px">' + bin + ' <span class="hint">(example)</span></td>';
+    } else {
+      tr.innerHTML = '<td>' + n + '</td>' +
+        '<td><input class="ans" data-field="A1v' + n + '" data-label="Sample ' + n + ' value" data-num="' + v + '"></td>' +
+        '<td><input class="ans mono" data-field="A1b' + n + '" data-label="Sample ' + n + ' binary" data-bin="' + bin + '" maxlength="9"></td>';
+    }
+    tb.appendChild(tr);
+  });
+
+  /* ---------- teacher answers ---------- */
+  if (teacher) {
+    document.querySelectorAll('.ans[data-field]').forEach(function (el) {
+      var a = el.dataset.answer ? el.dataset.answer.split('|')[0] : (el.dataset.num || el.dataset.bin);
+      if (a) el.insertAdjacentHTML('afterend', ' <span class="teacher">' + a + '</span>');
+    });
+    document.querySelectorAll('.markpoints').forEach(function (m) { m.classList.add('show'); });
+  }
+
+  /* ---------- save / load ---------- */
+  var data = {};
+  try { data = JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch (e) { data = {}; }
+  function save() { try { localStorage.setItem(STORE, JSON.stringify(data)); } catch (e) {} }
+  document.querySelectorAll('[data-field],[data-save]').forEach(function (el) {
+    var key = el.dataset.field || el.dataset.save;
+    if (data[key] !== undefined) el.value = data[key];
+    el.addEventListener('input', function () { data[key] = el.value; save(); el.classList.remove('right', 'wrong'); });
+    el.addEventListener('change', function () { data[key] = el.value; save(); });
+  });
+
+  /* ---------- checking ---------- */
+  function num(s) { s = String(s).replace(/[,\s]/g, '').replace(/[a-z]+$/i, ''); return s === '' ? NaN : Number(s); }
+  function isRight(el) {
+    var v = el.value.trim();
+    if (el.dataset.num !== undefined) { var n = num(v), t = Number(el.dataset.tol || 0); return !isNaN(n) && Math.abs(n - Number(el.dataset.num)) <= t; }
+    if (el.dataset.bin !== undefined) return v.replace(/\s/g, '') === el.dataset.bin;
+    if (el.dataset.answer !== undefined) {
+      var norm = v.toLowerCase().replace(/[-.]/g, ' ').replace(/\s+/g, ' ').trim();
+      return el.dataset.answer.toLowerCase().split('|').some(function (a) { return a.replace(/-/g, ' ') === norm; });
+    }
+    return null;
+  }
+  function check(qid) {
+    var q = document.querySelector('[data-qid="' + qid + '"]'), right = 0, total = 0, blank = 0, freeFilled = 0, freeTotal = 0;
+    q.querySelectorAll('.ans').forEach(function (el) {
+      if (el.dataset.free) { freeTotal++; if (el.value.trim().length >= 3) freeFilled++; return; }
+      total++;
+      if (!el.value.trim()) { blank++; el.classList.remove('right', 'wrong'); return; }
+      var ok = isRight(el); el.classList.toggle('right', ok); el.classList.toggle('wrong', !ok); if (ok) right++;
+    });
+    var fb = q.querySelector('[data-fb="' + qid + '"]'), mp = q.querySelector('[data-mp="' + qid + '"]'), msg = '';
+    if (total) {
+      msg = right + ' / ' + total + ' correct.';
+      if (blank) msg += ' ' + blank + ' left blank.';
+      else if (right < total) msg += ' Fix the red ones and check again.';
+      else msg += ' Well done!';
+      fb.className = 'feedback ' + (right === total ? 'good' : 'bad');
+    }
+    if (mp) {
+      if (freeTotal && freeFilled < freeTotal) {
+        msg += (msg ? ' ' : '') + 'Write your own answer first, then the mark points will appear.';
+        fb.className = 'feedback bad';
+      } else {
+        mp.classList.add('show'); data['mp_' + qid] = 1; save();
+        if (!total) { msg = 'Compare your answer with the mark points. Add anything you missed.'; fb.className = 'feedback good'; }
+      }
+    }
+    fb.textContent = msg;
+    data['checked_' + qid] = 1; save();
+  }
+  document.querySelectorAll('[data-check]').forEach(function (b) { b.addEventListener('click', function () { check(b.dataset.check); }); });
+  // restore checked state and shown mark points
+  Object.keys(data).forEach(function (k) {
+    if (k.indexOf('mp_') === 0) { var m = document.querySelector('[data-mp="' + k.slice(3) + '"]'); if (m) m.classList.add('show'); }
+  });
+
+  /* ---------- copy to OneNote ---------- */
+  // OneNote keeps inline styles, tables, cell shading and basic fonts, so everything below is inline.
+  var F = 'font-family:Calibri,Arial,sans-serif;';
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function answerHtml(el) {
+    var v = el.value.trim(), mark = '';
+    if (!el.dataset.free && v) { var ok = isRight(el); mark = ok ? ' <span style="color:#2E8B57;font-weight:bold">✓</span>' : ' <span style="color:#B3261E;font-weight:bold">✗</span>'; }
+    var shown = v ? esc(v).replace(/\n/g, '<br>') : '<span style="color:#9AA7B6">(blank)</span>';
+    var mono = el.dataset.bin !== undefined ? 'font-family:Consolas,monospace;' : '';
+    return '<span style="' + mono + 'color:#1F4E9E">' + shown + '</span>' + mark;
+  }
+  function questionHtml(q) {
+    var h3 = q.querySelector('h3'), prompt = q.querySelector('.prompt');
+    var title = h3 ? h3.textContent.trim() : '';
+    var out = '<table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;border:1px solid #C3CDD8;width:640px;' + F + 'font-size:12pt">';
+    out += '<tr><td bgcolor="#0A1B2E" style="background:#0A1B2E;color:#FFFFFF;font-weight:bold;font-size:12pt">' + esc(title.replace(/^(\w\d)/, '$1 · ')) + '</td></tr>';
+    if (prompt) out += '<tr><td style="color:#54657A;font-size:11pt">' + esc(prompt.textContent.trim()) + '</td></tr>';
+    q.querySelectorAll('table.grid, .ans').forEach(function (el) {
+      if (el.tagName === 'TABLE') { out += '<tr><td>' + tableHtml(el) + '</td></tr>'; return; }
+      if (el.closest('table.grid')) return;
+      out += '<tr><td><b>' + esc(el.dataset.label || '') + ':</b> ' + answerHtml(el) + '</td></tr>';
+    });
+    out += '</table><p style="' + F + 'font-size:6pt">&nbsp;</p>';
+    return out;
+  }
+  // Mirror a question's table, with each input replaced by the student's answer.
+  function tableHtml(t) {
+    var out = '<table border="1" cellpadding="5" cellspacing="0" style="border-collapse:collapse;border:1px solid #C3CDD8;' + F + 'font-size:12pt">';
+    t.querySelectorAll('tr').forEach(function (tr) {
+      out += '<tr>';
+      tr.querySelectorAll('th, td').forEach(function (c) {
+        if (c.tagName === 'TH') { out += '<td bgcolor="#E9ECF1" style="background:#E9ECF1;font-weight:bold;color:#0A1B2E">' + esc(c.textContent.trim()) + '</td>'; return; }
+        var fields = c.querySelectorAll('.ans');
+        if (!fields.length) { out += '<td>' + esc(c.textContent.trim()) + '</td>'; return; }
+        var unit = Array.prototype.filter.call(c.childNodes, function (n) { return n.nodeType === 3; })
+          .map(function (n) { return n.textContent; }).join('').trim();
+        out += '<td>' + Array.prototype.map.call(fields, answerHtml).join('<br>') + (unit ? ' ' + esc(unit) : '') + '</td>';
+      });
+      out += '</tr>';
+    });
+    return out + '</table>';
+  }
+  function partHtml(part) {
+    var colours = { partA: ['#2E8B57', '#FFFFFF'], partB: ['#C89B3C', '#0A1B2E'], partC: ['#B3261E', '#FFFFFF'] }[part.id];
+    var out = '<table cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:640px;' + F + '"><tr><td bgcolor="' + colours[0] + '" style="background:' + colours[0] + ';color:' + colours[1] + ';font-size:16pt;font-weight:bold">' + esc(part.dataset.title) + '</td></tr></table><p style="' + F + 'font-size:6pt">&nbsp;</p>';
+    part.querySelectorAll('.q').forEach(function (q) { out += questionHtml(q); });
+    return out;
+  }
+  function buildHtml(which) {
+    var name = document.getElementById('studentName').value.trim(), cls = document.getElementById('studentClass').value.trim();
+    var today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    var out = '<div style="' + F + '">';
+    out += '<p style="' + F + 'font-size:20pt;font-weight:bold;color:#0A1B2E;margin:0">Sound workbook</p>';
+    out += '<p style="' + F + 'font-size:11pt;color:#C89B3C;font-weight:bold;margin:0">OCR J277 1.2.4–1.2.5 · ' + esc(name || 'Name') + ' · ' + esc(cls) + ' · ' + today + '</p><p style="font-size:6pt">&nbsp;</p>';
+    var parts = which === 'all' ? ['partA', 'partB', 'partC'] : [which];
+    parts.forEach(function (id) { out += partHtml(document.getElementById(id)); });
+    return out + '</div>';
+  }
+  function buildText(which) {
+    var parts = which === 'all' ? ['partA', 'partB', 'partC'] : [which], t = 'Sound workbook\n';
+    parts.forEach(function (id) {
+      var p = document.getElementById(id); t += '\n' + p.dataset.title + '\n';
+      p.querySelectorAll('.q').forEach(function (q) {
+        t += '\n' + q.querySelector('h3').textContent.trim() + '\n';
+        q.querySelectorAll('.ans').forEach(function (el) { t += '  ' + (el.dataset.label || '') + ': ' + (el.value.trim() || '(blank)') + '\n'; });
+      });
+    });
+    return t;
+  }
+  function status(msg) { var s = document.getElementById('status'); s.textContent = msg; clearTimeout(status.t); status.t = setTimeout(function () { s.textContent = ''; }, 6000); }
+  function fallbackCopy(html) {
+    var buf = document.getElementById('copyBuffer');
+    buf.innerHTML = html;
+    var r = document.createRange(); r.selectNodeContents(buf);
+    var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    sel.removeAllRanges(); buf.innerHTML = '';
+    return ok;
+  }
+  function copy(which) {
+    var html = buildHtml(which), text = buildText(which);
+    var done = function () { status('✓ Copied. Now click into your OneNote page and press Ctrl+V.'); };
+    if (navigator.clipboard && window.ClipboardItem) {
+      navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([text], { type: 'text/plain' }) })])
+        .then(done, function () { fallbackCopy(html) ? done() : status('Copy failed: select the page and use Ctrl+C instead.'); });
+    } else if (fallbackCopy(html)) done();
+    else status('Copy failed: select the page and use Ctrl+C instead.');
+  }
+  document.querySelectorAll('[data-copy]').forEach(function (b) { b.addEventListener('click', function () { copy(b.dataset.copy); }); });
+  window.__soundWorkbook = { buildHtml: buildHtml, check: check };
+})();
+</script>
+</body>
+</html>
