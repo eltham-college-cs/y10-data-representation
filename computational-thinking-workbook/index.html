@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computational thinking workbook · Year 10</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#0A1B2E; --gold:#C89B3C; --cream:#FFF4DC; --grey:#54657A; --line:#C3CDD8; --bg:#F7F8FA;
+          --green:#2E8B57; --green-bg:#E3F2E9; --red:#B3261E; --red-bg:#FDECEA; --blue:#2F6FD6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--navy); font: 400 19px/1.5 "Open Sans", Arial, sans-serif; }
+  h1, h2, h3, .btn, .tag { font-family: Montserrat, Arial, sans-serif; }
+  header { background: var(--navy); color: #fff; padding: 28px 24px 24px; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+  header .kicker { color: var(--gold); font-weight: 700; letter-spacing: 2px; font-size: 18px; font-family: Montserrat, Arial, sans-serif; }
+  header h1 { margin: 6px 0 4px; font-size: 38px; }
+  header p { margin: 0; color: #B8C6D6; font-size: 19px; }
+  .who { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+  .who label { color: #B8C6D6; font-size: 18px; font-weight: 600; }
+  .who input { font: inherit; font-size: 18px; padding: 6px 10px; border-radius: 8px; border: 2px solid #33475E; background: #13283F; color: #fff; width: 230px; }
+  .toolbar { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid var(--line); padding: 10px 0; }
+  .toolbar .wrap { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .btn { font-size: 18px; font-weight: 700; border: 0; border-radius: 10px; padding: 10px 16px; cursor: pointer; background: var(--navy); color: #fff; }
+  .btn.gold { background: var(--gold); color: var(--navy); }
+  .btn.ghost { background: #E9ECF1; color: var(--navy); }
+  .btn.small { font-size: 18px; padding: 6px 12px; }
+  .status { font-size: 18px; color: var(--green); font-weight: 700; min-height: 1em; }
+  section.part { background: #fff; border: 1px solid var(--line); border-radius: 14px; margin: 24px 0; overflow: hidden; }
+  section.part > h2 { margin: 0; padding: 14px 20px; font-size: 24px; color: #fff; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  #partA > h2 { background: var(--green); } #partB > h2 { background: var(--gold); color: var(--navy); } #partC > h2 { background: var(--red); }
+  .part-body { padding: 8px 20px 20px; }
+  .q { border-top: 1px solid #E9ECF1; padding: 18px 0 6px; }
+  .q:first-child { border-top: 0; }
+  .q h3 { margin: 0 0 6px; font-size: 20px; }
+  .q h3 .num { color: var(--gold); margin-right: 6px; }
+  .prompt { margin: 0 0 12px; }
+  .keybox { background: var(--cream); border: 2px solid var(--gold); border-radius: 12px; padding: 14px 18px; margin: 24px 0 0; }
+  .keybox h2 { margin: 0 0 6px; font-size: 22px; }
+  .keybox ul { margin: 6px 0 0; padding-left: 22px; }
+  table.grid { border-collapse: collapse; margin: 6px 0 10px; }
+  table.grid th, table.grid td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: middle; }
+  table.grid th { background: var(--navy); color: #fff; font-family: Montserrat, Arial, sans-serif; font-size: 18px; }
+  input.ans, select.ans, textarea.ans { font: inherit; font-size: 19px; padding: 6px 10px; border: 2px solid var(--line); border-radius: 8px; background: #fff; color: var(--navy); }
+  input.ans { width: 150px; }
+  input.ans.wide { width: 260px; }
+  input.ans.mono { font-family: Consolas, "Courier New", monospace; letter-spacing: 2px; }
+  textarea.ans { width: 100%; min-height: 96px; resize: vertical; }
+  .ans.right { border-color: var(--green); background: var(--green-bg); }
+  .ans.wrong { border-color: var(--red); background: var(--red-bg); }
+  .row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin: 6px 0; }
+  .row > label { min-width: 0; font-weight: 600; }
+  .feedback { font-weight: 700; font-size: 18px; margin: 6px 0 0; }
+  .feedback.good { color: var(--green); } .feedback.bad { color: var(--red); }
+  .markpoints { display: none; background: var(--green-bg); border-left: 5px solid var(--green); padding: 10px 14px; border-radius: 8px; margin-top: 10px; }
+  .markpoints.show { display: block; }
+  .markpoints ul { margin: 4px 0 0; padding-left: 22px; }
+  .bank { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 12px; }
+  .bank span { background: #E9ECF1; border-radius: 999px; padding: 4px 12px; font-weight: 700; font-size: 18px; }
+  .graphs { display: flex; gap: 18px; flex-wrap: wrap; }
+  .graphs figure { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px; }
+  .graphs figcaption { font-weight: 700; text-align: center; font-family: Montserrat, Arial, sans-serif; }
+  svg text { font-family: "Open Sans", Arial, sans-serif; }
+  .teacher { display: none; color: #7A4A00; background: #FFF4DC; border: 1px dashed var(--gold); border-radius: 8px; padding: 6px 10px; margin-top: 8px; font-size: 18px; }
+  body.teacher-mode .teacher { display: block; }
+  .ext { background: var(--navy); color: #fff; border-radius: 14px; padding: 18px 20px; margin: 24px 0 40px; }
+  .ext h2 { margin: 0 0 6px; color: var(--gold); font-size: 22px; }
+  .ext a { color: #fff; }
+  .hint { color: var(--grey); font-size: 18px; }
+  #copyBuffer { position: fixed; left: -10000px; top: 0; }
+  @media print { .toolbar, .btn { display: none; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="kicker">YEAR 10 · OCR J277 2.1.1 · COMPUTATIONAL THINKING</div>
+    <h1>Computational thinking workbook</h1>
+    <p>Work through A, then B, then C. Check your answers as you go. When you finish, press <strong>Copy to OneNote</strong> and paste into your Computational thinking page.</p>
+    <div class="who">
+      <label>Name <input id="studentName" data-save="name" autocomplete="off"></label>
+      <label>Class <input id="studentClass" data-save="class" value="10B CO" autocomplete="off"></label>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap">
+    <button class="btn gold" type="button" data-copy="all">📋 Copy to OneNote</button>
+    <button class="btn ghost small" type="button" data-copy="partA">Copy A</button>
+    <button class="btn ghost small" type="button" data-copy="partB">Copy B</button>
+    <button class="btn ghost small" type="button" data-copy="partC">Copy C</button>
+    <span class="status" id="status" role="status" aria-live="polite"></span>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <div class="keybox">
+    <h2>Key ideas</h2>
+    <ul>
+      <li><strong>Computational thinking</strong>: the thinking you do <em>before</em> you code, so a computer can help solve a problem.</li>
+      <li><strong>Abstraction</strong>: removing unnecessary detail so you can focus on what is important. <em>e.g. the Tube map keeps the stations and their order, and removes the real distances.</em></li>
+      <li><strong>Decomposition</strong>: breaking a complex problem down into smaller sub-problems that are easier to solve. <em>e.g. Snake → set up, read keys, move, food, collisions, score.</em></li>
+      <li><strong>Algorithmic thinking</strong>: working out the steps to solve a problem, in the right order, precisely enough for a computer to follow. <em>e.g. guess my number: always guess the middle, then halve.</em></li>
+      <li>Abstraction <strong>defines</strong> the problem → decomposition <strong>refines</strong> it → algorithmic thinking <strong>solves</strong> each part.</li>
+      <li>In the exam: say what is <strong>kept</strong>, what is <strong>removed</strong>, and <strong>link it to the purpose</strong>.</li>
+    </ul>
+  </div>
+
+  <!-- ================= A ================= -->
+  <section class="part" id="partA" data-title="A · Must">
+    <h2>A · Must</h2>
+    <div class="part-body">
+
+      <div class="q" data-qid="A1">
+        <h3><span class="num">A1</span>Key words</h3>
+        <p class="prompt">Choose the key word that matches each definition.</p>
+        <table class="grid" style="width:100%"><thead><tr><th>Definition</th><th>Key word</th></tr></thead><tbody>
+          <tr><td>Breaking a complex problem down into smaller sub-problems</td><td><select class="ans" data-field="A1a" data-label="Breaking a problem down" data-answer="Decomposition"><option value="">choose…</option><option>Abstraction</option><option>Decomposition</option><option>Algorithmic thinking</option></select></td></tr>
+          <tr><td>Working out the steps to solve a problem, in order</td><td><select class="ans" data-field="A1b" data-label="Working out the steps" data-answer="Algorithmic thinking"><option value="">choose…</option><option>Abstraction</option><option>Decomposition</option><option>Algorithmic thinking</option></select></td></tr>
+          <tr><td>Removing unnecessary detail to focus on what is important</td><td><select class="ans" data-field="A1c" data-label="Removing detail" data-answer="Abstraction"><option value="">choose…</option><option>Abstraction</option><option>Decomposition</option><option>Algorithmic thinking</option></select></td></tr>
+        </tbody></table>
+        <button class="btn small" type="button" data-check="A1">Check A1</button>
+        <p class="feedback" data-fb="A1"></p>
+      </div>
+
+      <div class="q" data-qid="A2">
+        <h3><span class="num">A2</span>The Tube map: kept or removed?</h3>
+        <p class="prompt">The London Underground map is an abstraction. For each real-world detail, choose whether the map keeps it or removes it.</p>
+        <table class="grid" style="width:100%"><thead><tr><th>Real-world detail</th><th>On the Tube map?</th></tr></thead><tbody>
+          <tr><td>the names of the stations</td><td><select class="ans" data-field="A2a" data-label="station names" data-answer="Kept"><option value="">choose…</option><option>Kept</option><option>Removed</option></select></td></tr>
+          <tr><td>the order of the stations on each line</td><td><select class="ans" data-field="A2b" data-label="order of stations" data-answer="Kept"><option value="">choose…</option><option>Kept</option><option>Removed</option></select></td></tr>
+          <tr><td>the real distance between two stations</td><td><select class="ans" data-field="A2c" data-label="real distances" data-answer="Removed"><option value="">choose…</option><option>Kept</option><option>Removed</option></select></td></tr>
+          <tr><td>which line each station is on</td><td><select class="ans" data-field="A2d" data-label="which line" data-answer="Kept"><option value="">choose…</option><option>Kept</option><option>Removed</option></select></td></tr>
+          <tr><td>the streets and buildings above ground</td><td><select class="ans" data-field="A2e" data-label="streets and buildings" data-answer="Removed"><option value="">choose…</option><option>Kept</option><option>Removed</option></select></td></tr>
+          <tr><td>where you can change between lines</td><td><select class="ans" data-field="A2f" data-label="interchanges" data-answer="Kept"><option value="">choose…</option><option>Kept</option><option>Removed</option></select></td></tr>
+          <tr><td>the real bends and curves of the tunnels</td><td><select class="ans" data-field="A2g" data-label="real bends" data-answer="Removed"><option value="">choose…</option><option>Kept</option><option>Removed</option></select></td></tr>
+          <tr><td>how deep underground each tunnel is</td><td><select class="ans" data-field="A2h" data-label="tunnel depth" data-answer="Removed"><option value="">choose…</option><option>Kept</option><option>Removed</option></select></td></tr>
+          <tr><td>the River Thames (tricky one!)</td><td><select class="ans" data-field="A2i" data-label="the Thames" data-answer="Kept"><option value="">choose…</option><option>Kept</option><option>Removed</option></select></td></tr>
+          <tr><td>the fare zones</td><td><select class="ans" data-field="A2j" data-label="fare zones" data-answer="Kept"><option value="">choose…</option><option>Kept</option><option>Removed</option></select></td></tr>
+        </tbody></table>
+        <button class="btn small" type="button" data-check="A2">Check A2</button>
+        <p class="feedback" data-fb="A2"></p>
+        <p class="teacher">The Thames is kept but simplified (a straight-ish band), so passengers know which side of the river they are on. Zones are kept because passengers need them for fares.</p>
+      </div>
+
+      <div class="q" data-qid="A3">
+        <h3><span class="num">A3</span>Which tool is it?</h3>
+        <p class="prompt">Each example uses one computational thinking tool. Choose which one.</p>
+        <table class="grid" style="width:100%"><thead><tr><th>Example</th><th>Tool</th></tr></thead><tbody>
+          <tr><td>a) A sat nav says “In 200 m, turn left” and ignores every shop you drive past.</td><td><select class="ans" data-field="A3a" data-label="a) Sat nav" data-answer="Abstraction"><option value="">choose…</option><option>Abstraction</option><option>Decomposition</option><option>Algorithmic thinking</option></select></td></tr>
+          <tr><td>b) A school website is split into login, timetable, homework and messages.</td><td><select class="ans" data-field="A3b" data-label="b) School website" data-answer="Decomposition"><option value="">choose…</option><option>Abstraction</option><option>Decomposition</option><option>Algorithmic thinking</option></select></td></tr>
+          <tr><td>c) “Repeat: forward 1 square until the sensor sees black.”</td><td><select class="ans" data-field="A3c" data-label="c) Robot repeat" data-answer="Algorithmic thinking"><option value="">choose…</option><option>Abstraction</option><option>Decomposition</option><option>Algorithmic thinking</option></select></td></tr>
+          <tr><td>d) A game character is stored as just health, speed and position.</td><td><select class="ans" data-field="A3d" data-label="d) Game character" data-answer="Abstraction"><option value="">choose…</option><option>Abstraction</option><option>Decomposition</option><option>Algorithmic thinking</option></select></td></tr>
+          <tr><td>e) A party is planned as four jobs: invites, food, music, decorations.</td><td><select class="ans" data-field="A3e" data-label="e) Party plan" data-answer="Decomposition"><option value="">choose…</option><option>Abstraction</option><option>Decomposition</option><option>Algorithmic thinking</option></select></td></tr>
+          <tr><td>f) Writing the exact steps, in order, to work out a contactless fare.</td><td><select class="ans" data-field="A3f" data-label="f) Fare steps" data-answer="Algorithmic thinking"><option value="">choose…</option><option>Abstraction</option><option>Decomposition</option><option>Algorithmic thinking</option></select></td></tr>
+        </tbody></table>
+        <button class="btn small" type="button" data-check="A3">Check A3</button>
+        <p class="feedback" data-fb="A3"></p>
+      </div>
+
+      <div class="q" data-qid="A4">
+        <h3><span class="num">A4</span>Put the algorithm in order</h3>
+        <p class="prompt">These are the steps of the guess-my-number algorithm, but they are muddled up. Number them 1 to 5 in the right order.</p>
+        <table class="grid" style="width:100%"><thead><tr><th>Step</th><th>Order</th></tr></thead><tbody>
+          <tr><td>If the reply is Higher, set low to guess + 1. If Lower, set high to guess − 1.</td><td><input class="ans" style="width:80px" data-field="A4a" data-label="Move low or high" data-num="4"></td></tr>
+          <tr><td>Set low to 1 and high to 100.</td><td><input class="ans" style="width:80px" data-field="A4b" data-label="Set low and high" data-num="1"></td></tr>
+          <tr><td>Go back and guess again.</td><td><input class="ans" style="width:80px" data-field="A4c" data-label="Go back" data-num="5"></td></tr>
+          <tr><td>Guess the middle: (low + high) DIV 2.</td><td><input class="ans" style="width:80px" data-field="A4d" data-label="Guess the middle" data-num="2"></td></tr>
+          <tr><td>If the reply is Correct, stop.</td><td><input class="ans" style="width:80px" data-field="A4e" data-label="Correct: stop" data-num="3"></td></tr>
+        </tbody></table>
+        <button class="btn small" type="button" data-check="A4">Check A4</button>
+        <p class="feedback" data-fb="A4"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= B ================= -->
+  <section class="part" id="partB" data-title="B · Should">
+    <h2>B · Should</h2>
+    <div class="part-body">
+
+      <div class="q" data-qid="B1">
+        <h3><span class="num">B1</span>Precise or vague?</h3>
+        <p class="prompt">A computer can only follow a step if it is precise. Choose whether each step is precise or vague.</p>
+        <table class="grid" style="width:100%"><thead><tr><th>Step</th><th>Precise or vague?</th></tr></thead><tbody>
+          <tr><td>a) Add the fare to today's total.</td><td><select class="ans" data-field="B1a" data-label="a) Add the fare" data-answer="Precise"><option value="">choose…</option><option>Precise</option><option>Vague</option></select></td></tr>
+          <tr><td>b) Sort the list out.</td><td><select class="ans" data-field="B1b" data-label="b) Sort the list out" data-answer="Vague"><option value="">choose…</option><option>Precise</option><option>Vague</option></select></td></tr>
+          <tr><td>c) Turn right 90°.</td><td><select class="ans" data-field="B1c" data-label="c) Turn right 90" data-answer="Precise"><option value="">choose…</option><option>Precise</option><option>Vague</option></select></td></tr>
+          <tr><td>d) Work out the price.</td><td><select class="ans" data-field="B1d" data-label="d) Work out the price" data-answer="Vague"><option value="">choose…</option><option>Precise</option><option>Vague</option></select></td></tr>
+          <tr><td>e) If the guess is less than the secret, set low to guess + 1.</td><td><select class="ans" data-field="B1e" data-label="e) If guess &lt; secret" data-answer="Precise"><option value="">choose…</option><option>Precise</option><option>Vague</option></select></td></tr>
+          <tr><td>f) Keep going until it's done.</td><td><select class="ans" data-field="B1f" data-label="f) Keep going" data-answer="Vague"><option value="">choose…</option><option>Precise</option><option>Vague</option></select></td></tr>
+        </tbody></table>
+        <button class="btn small" type="button" data-check="B1">Check B1</button>
+        <p class="feedback" data-fb="B1"></p>
+      </div>
+
+      <div class="q" data-qid="B2">
+        <h3><span class="num">B2</span>Same thing, two purposes</h3>
+        <p class="prompt">A school's timetable can be abstracted in different ways. For each person, give one detail to KEEP and one to REMOVE, and say why.</p>
+        <div class="row"><label>a) A student checking where their next lesson is</label></div>
+        <textarea class="ans" data-field="B2a" data-label="a) Student" data-free="1" placeholder="Keep: …  Remove: …  Because: …"></textarea>
+        <div class="row"><label>b) The site team, who set up rooms for exams</label></div>
+        <textarea class="ans" data-field="B2b" data-label="b) Site team" data-free="1" placeholder="Keep: …  Remove: …  Because: …"></textarea>
+        <button class="btn small" type="button" data-check="B2">Show mark points</button>
+        <p class="feedback" data-fb="B2"></p>
+        <div class="markpoints" data-mp="B2"><strong>Mark points</strong><ul><li>Student: keep their own subject, room and time; remove other classes' lessons, room capacities, other teachers' timetables. Because they only need to know where to go next.</li><li>Site team: keep rooms, times, numbers of students, which rooms are free; remove which topic is taught, student names. Because they need to know which rooms to set up and when.</li><li>The same timetable, but different details kept: <strong>abstraction depends on the purpose</strong>.</li></ul></div>
+      </div>
+
+      <div class="q" data-qid="B3">
+        <h3><span class="num">B3</span>Decompose Hangman</h3>
+        <p class="prompt">Draw a decomposition tree for a game of Hangman. Type it as an indented list (2 spaces for each level), or draw it in OneNote after you copy. Aim for at least 2 levels; each bottom part should be small enough to be one subprogram.</p>
+        <textarea class="ans" data-field="B3" data-label="Decomposition tree" data-free="1" style="min-height:200px;font-family:Consolas,'Courier New',monospace" placeholder="Hangman
+  Set up
+    choose a secret word
+    …"></textarea>
+        <button class="btn small" type="button" data-check="B3">Show model answer</button>
+        <p class="feedback" data-fb="B3"></p>
+        <div class="markpoints" data-mp="B3"><strong>One model answer</strong> (yours can be different, as long as nothing important is missing)<ul>
+          <li><strong>Set up</strong>: choose a secret word · show a blank for each letter · set lives to 10</li>
+          <li><strong>Get a guess</strong>: read a letter · check it is one letter that hasn't been guessed</li>
+          <li><strong>Check the guess</strong>: is the letter in the word? · reveal the matching letters · or lose a life</li>
+          <li><strong>Show the game</strong>: show the word so far · draw the hangman · list the letters guessed</li>
+          <li><strong>End the game</strong>: all letters found → win · lives = 0 → lose and show the word</li>
+        </ul></div>
+      </div>
+
+      <div class="q" data-qid="B4">
+        <h3><span class="num">B4</span>Algorithmic thinking: check a guessed letter</h3>
+        <p class="prompt">Choose ONE part of your tree: <strong>check the guess</strong>. Write the steps in order, as numbered steps or OCR Exam Reference Language. Use a loop and a decision.</p>
+        <textarea class="ans" data-field="B4" data-label="Algorithm" data-free="1" style="min-height:160px;font-family:Consolas,'Courier New',monospace"></textarea>
+        <button class="btn small" type="button" data-check="B4">Show mark points</button>
+        <p class="feedback" data-fb="B4"></p>
+        <div class="markpoints" data-mp="B4"><strong>Mark points</strong><ul>
+          <li>Set a flag such as found = False before the loop.</li>
+          <li>Loop through each letter of the secret word (iteration).</li>
+          <li>If the letter matches the guess, reveal it in that position and set found = True (selection).</li>
+          <li>After the loop: if found is still False, take one life away.</li>
+          <li>Steps in a sensible order, and precise enough for a computer to follow.</li>
+        </ul></div>
+      </div>
+
+      <div class="q" data-qid="B5">
+        <h3><span class="num">B5</span>Exam question <span class="hint">(2 marks)</span></h3>
+        <p class="prompt">A student is designing a quiz program. Describe how they could use decomposition.</p>
+        <textarea class="ans" data-field="B5" data-label="Answer" data-free="1"></textarea>
+        <button class="btn small" type="button" data-check="B5">Show mark points</button>
+        <p class="feedback" data-fb="B5"></p>
+        <div class="markpoints" data-mp="B5"><strong>Mark points</strong><ul><li>Break the program down into smaller sub-problems / parts that can each be solved on their own. (1)</li><li>An example of parts, e.g. load the questions, ask a question, check the answer, keep the score. (1)</li><li>✗ Only 1 mark with no example parts.</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= C ================= -->
+  <section class="part" id="partC" data-title="C · Could">
+    <h2>C · Could</h2>
+    <div class="part-body">
+
+      <div class="q" data-qid="C1">
+        <h3><span class="num">C1</span>All three tools: a school library loan system</h3>
+        <p class="prompt">The library wants a program to lend books to students and charge 20p for every day a book is returned late. Use all three tools.</p>
+        <div class="row"><label>a) Abstraction: what will the program keep about a book and a loan, and what will it ignore?</label></div>
+        <textarea class="ans" data-field="C1a" data-label="a) Abstraction" data-free="1"></textarea>
+        <div class="row"><label>b) Decomposition: what are the main parts of the system? (at least 2 levels)</label></div>
+        <textarea class="ans" data-field="C1b" data-label="b) Decomposition" data-free="1" style="min-height:140px;font-family:Consolas,'Courier New',monospace"></textarea>
+        <div class="row"><label>c) Algorithmic thinking: write the steps for “return a book” (including the late fine).</label></div>
+        <textarea class="ans" data-field="C1c" data-label="c) Algorithm" data-free="1" style="min-height:140px;font-family:Consolas,'Courier New',monospace"></textarea>
+        <button class="btn small" type="button" data-check="C1">Show mark points</button>
+        <p class="feedback" data-fb="C1"></p>
+        <div class="markpoints" data-mp="C1"><strong>Mark points</strong><ul>
+          <li>a) Keep: book ID, title, who borrowed it, date borrowed, due date. Ignore: cover colour, number of pages, the student's hair colour… because they don't help lend books or work out fines.</li>
+          <li>b) e.g. Books (add, search) · Students (look up) · Loans (lend, return, renew) · Fines (work out, pay) · Reports (overdue list).</li>
+          <li>c) Get the book ID → find its loan → days late = today − due date → if days late &gt; 0 then fine = days late × 20p → add fine to the student's account → mark the book as returned.</li>
+        </ul></div>
+      </div>
+
+      <div class="q" data-qid="C2">
+        <h3><span class="num">C2</span>Spot the vague step</h3>
+        <p class="prompt">Each algorithm has ONE step a computer could not follow. Say which step it is and rewrite it so it is precise.</p>
+        <p><strong>Algorithm 1: build a revision timetable</strong><br>1. Read each topic and its confidence score (1–5).<br>2. Put the topics in a good order.<br>3. For each free slot, give it the next topic.</p>
+        <textarea class="ans" data-field="C2a" data-label="Algorithm 1" data-free="1" placeholder="Vague step: …  Rewritten: …"></textarea>
+        <p><strong>Algorithm 2: robot to the line</strong><br>1. Forward 2 squares.<br>2. Turn.<br>3. Repeat: forward 1 square until the sensor sees black.</p>
+        <textarea class="ans" data-field="C2b" data-label="Algorithm 2" data-free="1" placeholder="Vague step: …  Rewritten: …"></textarea>
+        <button class="btn small" type="button" data-check="C2">Show mark points</button>
+        <p class="feedback" data-fb="C2"></p>
+        <div class="markpoints" data-mp="C2"><strong>Mark points</strong><ul><li>Algorithm 1: step 2 is vague (what is a “good” order?). Rewrite: sort the topics by confidence score, lowest first.</li><li>Algorithm 2: step 2 is vague (which way? how far?). Rewrite: turn right 90°.</li></ul></div>
+      </div>
+
+      <div class="q" data-qid="C3">
+        <h3><span class="num">C3</span>Exam stretch <span class="hint">(2 marks)</span></h3>
+        <p class="prompt">A Tube engineer can't use the Tube map to find a broken signal. Explain why, using the word <strong>abstraction</strong>.</p>
+        <textarea class="ans" data-field="C3" data-label="Answer" data-free="1"></textarea>
+        <button class="btn small" type="button" data-check="C3">Show mark points</button>
+        <p class="feedback" data-fb="C3"></p>
+        <div class="markpoints" data-mp="C3"><strong>Mark points</strong><ul><li>The engineer needs exact distances / where each signal is. (1)</li><li>The Tube map is an abstraction for passengers, so it removed those details: an abstraction depends on its purpose. (1)</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ext">
+    <h2>Finished C? Extension</h2>
+    <p>CodeBash → Year 10 Programming → <strong>Computational Thinking</strong>. Start at Must 1 (Robot Moves).</p>
+    <p>Then press <strong>Copy to OneNote</strong> at the top and paste into your Computational thinking page (Ctrl+V).</p>
+  </div>
+</main>
+
+<div id="copyBuffer" contenteditable="true" aria-hidden="true"></div>
+<script>
+(function () {
+  'use strict';
+  var STORE = 'y10-ct-workbook-v1';
+  var teacher = /(^|[?#&])teacher\b/.test(location.search + location.hash);
+  if (teacher) document.body.classList.add('teacher-mode');
+  /* ---------- teacher answers ---------- */
+  if (teacher) {
+    document.querySelectorAll('.ans[data-field]').forEach(function (el) {
+      var a = el.dataset.answer ? el.dataset.answer.split('|')[0] : (el.dataset.num || el.dataset.bin);
+      if (a) el.insertAdjacentHTML('afterend', ' <span class="teacher">' + a + '</span>');
+    });
+    document.querySelectorAll('.markpoints').forEach(function (m) { m.classList.add('show'); });
+  }
+
+  /* ---------- save / load ---------- */
+  var data = {};
+  try { data = JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch (e) { data = {}; }
+  function save() { try { localStorage.setItem(STORE, JSON.stringify(data)); } catch (e) {} }
+  document.querySelectorAll('[data-field],[data-save]').forEach(function (el) {
+    var key = el.dataset.field || el.dataset.save;
+    if (data[key] !== undefined) el.value = data[key];
+    el.addEventListener('input', function () { data[key] = el.value; save(); el.classList.remove('right', 'wrong'); });
+    el.addEventListener('change', function () { data[key] = el.value; save(); });
+  });
+
+  /* ---------- checking ---------- */
+  function num(s) { s = String(s).replace(/[,\s]/g, '').replace(/[a-z]+$/i, ''); return s === '' ? NaN : Number(s); }
+  function isRight(el) {
+    var v = el.value.trim();
+    if (el.dataset.num !== undefined) { var n = num(v), t = Number(el.dataset.tol || 0); return !isNaN(n) && Math.abs(n - Number(el.dataset.num)) <= t; }
+    if (el.dataset.bin !== undefined) return v.replace(/\s/g, '') === el.dataset.bin;
+    if (el.dataset.answer !== undefined) {
+      var norm = v.toLowerCase().replace(/[-.]/g, ' ').replace(/\s+/g, ' ').trim();
+      return el.dataset.answer.toLowerCase().split('|').some(function (a) { return a.replace(/-/g, ' ') === norm; });
+    }
+    return null;
+  }
+  function check(qid) {
+    var q = document.querySelector('[data-qid="' + qid + '"]'), right = 0, total = 0, blank = 0, freeFilled = 0, freeTotal = 0;
+    q.querySelectorAll('.ans').forEach(function (el) {
+      if (el.dataset.free) { freeTotal++; if (el.value.trim().length >= 3) freeFilled++; return; }
+      total++;
+      if (!el.value.trim()) { blank++; el.classList.remove('right', 'wrong'); return; }
+      var ok = isRight(el); el.classList.toggle('right', ok); el.classList.toggle('wrong', !ok); if (ok) right++;
+    });
+    var fb = q.querySelector('[data-fb="' + qid + '"]'), mp = q.querySelector('[data-mp="' + qid + '"]'), msg = '';
+    if (total) {
+      msg = right + ' / ' + total + ' correct.';
+      if (blank) msg += ' ' + blank + ' left blank.';
+      else if (right < total) msg += ' Fix the red ones and check again.';
+      else msg += ' Well done!';
+      fb.className = 'feedback ' + (right === total ? 'good' : 'bad');
+    }
+    if (mp) {
+      if (freeTotal && freeFilled < freeTotal) {
+        msg += (msg ? ' ' : '') + 'Write your own answer first, then the mark points will appear.';
+        fb.className = 'feedback bad';
+      } else {
+        mp.classList.add('show'); data['mp_' + qid] = 1; save();
+        if (!total) { msg = 'Compare your answer with the mark points. Add anything you missed.'; fb.className = 'feedback good'; }
+      }
+    }
+    fb.textContent = msg;
+    data['checked_' + qid] = 1; save();
+  }
+  document.querySelectorAll('[data-check]').forEach(function (b) { b.addEventListener('click', function () { check(b.dataset.check); }); });
+  // restore checked state and shown mark points
+  Object.keys(data).forEach(function (k) {
+    if (k.indexOf('mp_') === 0) { var m = document.querySelector('[data-mp="' + k.slice(3) + '"]'); if (m) m.classList.add('show'); }
+  });
+
+  /* ---------- copy to OneNote ---------- */
+  // OneNote keeps inline styles, tables, cell shading and basic fonts, so everything below is inline.
+  var F = 'font-family:Calibri,Arial,sans-serif;';
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function answerHtml(el) {
+    var v = el.value.trim(), mark = '';
+    if (!el.dataset.free && v) { var ok = isRight(el); mark = ok ? ' <span style="color:#2E8B57;font-weight:bold">✓</span>' : ' <span style="color:#B3261E;font-weight:bold">✗</span>'; }
+    var shown = v ? esc(v).replace(/  /g, '&nbsp;&nbsp;').replace(/\n/g, '<br>') : '<span style="color:#9AA7B6">(blank)</span>';
+    var mono = el.dataset.bin !== undefined ? 'font-family:Consolas,monospace;' : '';
+    return '<span style="' + mono + 'color:#1F4E9E">' + shown + '</span>' + mark;
+  }
+  function questionHtml(q) {
+    var h3 = q.querySelector('h3'), prompt = q.querySelector('.prompt');
+    var title = h3 ? h3.textContent.trim() : '';
+    var out = '<table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;border:1px solid #C3CDD8;width:640px;' + F + 'font-size:12pt">';
+    out += '<tr><td bgcolor="#0A1B2E" style="background:#0A1B2E;color:#FFFFFF;font-weight:bold;font-size:12pt">' + esc(title.replace(/^(\w\d)/, '$1 · ')) + '</td></tr>';
+    if (prompt) out += '<tr><td style="color:#54657A;font-size:11pt">' + esc(prompt.textContent.trim()) + '</td></tr>';
+    q.querySelectorAll('table.grid, .ans').forEach(function (el) {
+      if (el.tagName === 'TABLE') { out += '<tr><td>' + tableHtml(el) + '</td></tr>'; return; }
+      if (el.closest('table.grid')) return;
+      out += '<tr><td><b>' + esc(el.dataset.label || '') + ':</b> ' + answerHtml(el) + '</td></tr>';
+    });
+    out += '</table><p style="' + F + 'font-size:6pt">&nbsp;</p>';
+    return out;
+  }
+  // Mirror a question's table, with each input replaced by the student's answer.
+  function tableHtml(t) {
+    var out = '<table border="1" cellpadding="5" cellspacing="0" style="border-collapse:collapse;border:1px solid #C3CDD8;' + F + 'font-size:12pt">';
+    t.querySelectorAll('tr').forEach(function (tr) {
+      out += '<tr>';
+      tr.querySelectorAll('th, td').forEach(function (c) {
+        if (c.tagName === 'TH') { out += '<td bgcolor="#E9ECF1" style="background:#E9ECF1;font-weight:bold;color:#0A1B2E">' + esc(c.textContent.trim()) + '</td>'; return; }
+        var fields = c.querySelectorAll('.ans');
+        if (!fields.length) { out += '<td>' + esc(c.textContent.trim()) + '</td>'; return; }
+        var unit = Array.prototype.filter.call(c.childNodes, function (n) { return n.nodeType === 3; })
+          .map(function (n) { return n.textContent; }).join('').trim();
+        out += '<td>' + Array.prototype.map.call(fields, answerHtml).join('<br>') + (unit ? ' ' + esc(unit) : '') + '</td>';
+      });
+      out += '</tr>';
+    });
+    return out + '</table>';
+  }
+  function partHtml(part) {
+    var colours = { partA: ['#2E8B57', '#FFFFFF'], partB: ['#C89B3C', '#0A1B2E'], partC: ['#B3261E', '#FFFFFF'] }[part.id];
+    var out = '<table cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:640px;' + F + '"><tr><td bgcolor="' + colours[0] + '" style="background:' + colours[0] + ';color:' + colours[1] + ';font-size:16pt;font-weight:bold">' + esc(part.dataset.title) + '</td></tr></table><p style="' + F + 'font-size:6pt">&nbsp;</p>';
+    part.querySelectorAll('.q').forEach(function (q) { out += questionHtml(q); });
+    return out;
+  }
+  function buildHtml(which) {
+    var name = document.getElementById('studentName').value.trim(), cls = document.getElementById('studentClass').value.trim();
+    var today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    var out = '<div style="' + F + '">';
+    out += '<p style="' + F + 'font-size:20pt;font-weight:bold;color:#0A1B2E;margin:0">Computational thinking workbook</p>';
+    out += '<p style="' + F + 'font-size:11pt;color:#C89B3C;font-weight:bold;margin:0">OCR J277 2.1.1 · ' + esc(name || 'Name') + ' · ' + esc(cls) + ' · ' + today + '</p><p style="font-size:6pt">&nbsp;</p>';
+    var parts = which === 'all' ? ['partA', 'partB', 'partC'] : [which];
+    parts.forEach(function (id) { out += partHtml(document.getElementById(id)); });
+    return out + '</div>';
+  }
+  function buildText(which) {
+    var parts = which === 'all' ? ['partA', 'partB', 'partC'] : [which], t = 'Computational thinking workbook\n';
+    parts.forEach(function (id) {
+      var p = document.getElementById(id); t += '\n' + p.dataset.title + '\n';
+      p.querySelectorAll('.q').forEach(function (q) {
+        t += '\n' + q.querySelector('h3').textContent.trim() + '\n';
+        q.querySelectorAll('.ans').forEach(function (el) { t += '  ' + (el.dataset.label || '') + ': ' + (el.value.trim() || '(blank)') + '\n'; });
+      });
+    });
+    return t;
+  }
+  function status(msg) { var s = document.getElementById('status'); s.textContent = msg; clearTimeout(status.t); status.t = setTimeout(function () { s.textContent = ''; }, 6000); }
+  function fallbackCopy(html) {
+    var buf = document.getElementById('copyBuffer');
+    buf.innerHTML = html;
+    var r = document.createRange(); r.selectNodeContents(buf);
+    var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    sel.removeAllRanges(); buf.innerHTML = '';
+    return ok;
+  }
+  function copy(which) {
+    var html = buildHtml(which), text = buildText(which);
+    var done = function () { status('✓ Copied. Now click into your OneNote page and press Ctrl+V.'); };
+    if (navigator.clipboard && window.ClipboardItem) {
+      navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([text], { type: 'text/plain' }) })])
+        .then(done, function () { fallbackCopy(html) ? done() : status('Copy failed: select the page and use Ctrl+C instead.'); });
+    } else if (fallbackCopy(html)) done();
+    else status('Copy failed: select the page and use Ctrl+C instead.');
+  }
+  document.querySelectorAll('[data-copy]').forEach(function (b) { b.addEventListener('click', function () { copy(b.dataset.copy); }); });
+  window.__ctWorkbook = { buildHtml: buildHtml, check: check };
+})();
+</script>
+</body>
+</html>
